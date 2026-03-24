@@ -1,0 +1,8 @@
+# لا ترفع هذه الملفات على GitHub
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.local
+node_modules/
+.vercel/

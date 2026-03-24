@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#050e14"/>
+<title>365 UI/UX — لوحة التحكم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800;900&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+/* ─── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --bg:       #050e14;
+  --s1:       #071520;
+  --s2:       #0a1e2c;
+  --s3:       #0e2538;
+  --teal:     #00d4c8;
+  --teal2:    #00b5aa;
+  --teal3:    #009e94;
+  --tealDim:  rgba(0,212,200,.1);
+  --tealBrd:  rgba(0,212,200,.2);
+  --tealGlow: rgba(0,212,200,.15);
+  --blue:     #2196f3;
+  --green:    #00e676;
+  --red:      #ff5252;
+  --amber:    #ffab40;
+  --purple:   #ce93d8;
+  --text:     #cce8ea;
+  --muted:    #3d6570;
+  --border:   rgba(0,212,200,.08);
+  --borderHi: rgba(0,212,200,.18);
+  --glass:    rgba(5,14,20,.92);
+  --card-bg:  rgba(10,30,44,.9);
+  --radius:   16px;
+  --radius-sm:10px;
+}
+/* ─── RESET ──────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit;}
+textarea{resize:vertical;}
+a{color:var(--teal);text-decoration:none;}
+img{max-width:100%;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--teal3);border-radius:4px;}
+
+/* ─── UTILITY ────────────────────────────────────────────── */
+.hidden{display:none!important;}
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* ─── BUTTONS ────────────────────────────────────────────── */
+.btn-teal{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  color:#020e12;border:none;border-radius:var(--radius-sm);
+  padding:11px 22px;font-weight:700;font-size:14px;cursor:pointer;
+  box-shadow:0 4px 20px var(--tealGlow);
+  transition:all .16s;font-family:inherit;
+}
+.btn-teal:hover{filter:brightness(1.1);transform:scale(1.02);}
+.btn-teal:active{transform:scale(.97);}
+.btn-ghost{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:none;color:var(--text);
+  border:1.5px solid var(--borderHi);
+  border-radius:var(--radius-sm);
+  padding:10px 20px;font-weight:600;font-size:13px;cursor:pointer;
+  transition:all .16s;font-family:inherit;
+}
+.btn-ghost:hover{background:var(--tealDim);border-color:var(--tealBrd);color:var(--teal);}
+.btn-danger{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:rgba(255,82,82,.1);color:var(--red);
+  border:1px solid rgba(255,82,82,.22);
+  border-radius:var(--radius-sm);
+  padding:9px 18px;font-weight:600;font-size:13px;cursor:pointer;
+  transition:all .16s;font-family:inherit;
+}
+.btn-danger:hover{background:rgba(255,82,82,.18);}
+.btn-sm{padding:7px 13px;font-size:12px;border-radius:8px;}
+.btn-full{width:100%;}
+
+/* ─── FORM ───────────────────────────────────────────────── */
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;}
+.inp{
+  width:100%;background:var(--s3);color:var(--text);
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  padding:11px 15px;font-size:14px;outline:none;
+  transition:border-color .18s,box-shadow .18s;font-family:inherit;
+}
+.inp:focus{border-color:var(--teal)!important;box-shadow:0 0 0 3px var(--tealDim);}
+.inp-pw{padding-left:46px;}
+.pw-wrap{position:relative;}
+.pw-eye{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;
+  color:var(--muted);display:flex;align-items:center;justify-content:center;
+  padding:0;transition:color .16s;z-index:2;
+}
+.pw-eye:hover,.pw-eye.active{color:var(--teal);}
+.pw-err{color:var(--red);font-size:12px;margin-top:5px;font-weight:600;}
+select.inp option{background:var(--s3);}
+
+/* ─── CARD ───────────────────────────────────────────────── */
+.card{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+}
+.card-teal{border-color:var(--tealBrd);}
+.card-featured{border-width:2px;border-color:var(--teal);box-shadow:0 0 50px var(--tealGlow);}
+
+/* ─── PILL ───────────────────────────────────────────────── */
+.pill{display:inline-block;border-radius:100px;padding:3px 11px;font-size:11px;font-weight:700;white-space:nowrap;}
+.pill-pro{background:rgba(0,212,200,.12);color:var(--teal);}
+.pill-lifetime{background:rgba(206,147,216,.14);color:var(--purple);}
+.pill-free{background:rgba(255,255,255,.06);color:var(--muted);}
+.pill-job{background:rgba(33,150,243,.12);color:var(--blue);}
+.pill-active{background:rgba(0,230,118,.1);color:var(--green);}
+.pill-suspended{background:rgba(255,82,82,.1);color:var(--red);}
+.pill-paid{background:rgba(0,212,200,.1);color:var(--teal);}
+.pill-failed{background:rgba(255,82,82,.1);color:var(--red);}
+
+/* ─── TOAST ─────────────────────────────────────────────── */
+#toast{
+  position:fixed;top:20px;left:50%;transform:translateX(-50%);
+  z-index:9999;padding:11px 22px;border-radius:12px;
+  font-weight:700;font-size:14px;pointer-events:none;
+  display:flex;align-items:center;gap:8px;white-space:nowrap;
+  box-shadow:0 8px 32px rgba(0,0,0,.6);
+  transition:opacity .3s,transform .3s;
+  opacity:0;transform:translateX(-50%) translateY(-10px);
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+#toast.ok{background:var(--teal);color:#020e12;}
+#toast.err{background:var(--red);color:#fff;}
+
+/* ─── OVERLAY / MODAL ────────────────────────────────────── */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.86);
+  z-index:800;display:flex;align-items:center;justify-content:center;
+  padding:16px;
+}
+.overlay.hidden{display:none;}
+.modal{
+  background:var(--s2);border:1px solid var(--borderHi);
+  border-radius:var(--radius);max-width:460px;width:100%;
+  padding:28px;max-height:92vh;overflow-y:auto;
+  animation:scaleIn .26s cubic-bezier(.34,1.56,.64,1);
+}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;}
+.modal-title{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;}
+.modal-close{background:none;border:none;color:var(--muted);font-size:26px;cursor:pointer;line-height:1;padding:0 4px;}
+.modal-close:hover{color:var(--text);}
+.modal-actions{display:flex;gap:10px;margin-top:20px;}
+
+/* ─── CONFIRM ────────────────────────────────────────────── */
+#confirm-overlay .modal{max-width:380px;}
+.confirm-icon{
+  width:52px;height:52px;border-radius:var(--radius-sm);
+  background:rgba(255,82,82,.1);border:1px solid rgba(255,82,82,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:16px;
+}
+.confirm-title{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;margin-bottom:8px;}
+.confirm-desc{color:var(--muted);font-size:14px;line-height:1.75;margin-bottom:22px;}
+
+/* ─── ANIMATIONS ─────────────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%,75%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.fadeUp{animation:fadeUp .42s cubic-bezier(.22,1,.36,1) both;}
+.fadeUp-1{animation:fadeUp .42s .07s cubic-bezier(.22,1,.36,1) both;}
+.fadeUp-2{animation:fadeUp .42s .14s cubic-bezier(.22,1,.36,1) both;}
+.fadeUp-3{animation:fadeUp .42s .21s cubic-bezier(.22,1,.36,1) both;}
+.shake{animation:shake .4s ease;}
+.spinner{width:18px;height:18px;border:2.5px solid rgba(2,14,18,.25);border-top-color:#020e12;border-radius:50%;animation:spin 1s linear infinite;}
+
+/* ─── GRID BG ────────────────────────────────────────────── */
+.grid-bg{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--teal)03 1px,transparent 1px),
+    linear-gradient(90deg,var(--teal)03 1px,transparent 1px);
+  background-size:44px 44px;
+}
+.radial-top{
+  position:fixed;top:-15%;left:50%;transform:translateX(-50%);
+  width:700px;height:500px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse,rgba(0,212,200,.07) 0%,transparent 65%);
+}
+
+/* ══════════════════════════════════════════════════
+   LOGIN PAGE
+══════════════════════════════════════════════════ */
+#page-login{
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;padding:20px;position:relative;
+}
+.login-box{
+  background:var(--s2);border:1px solid var(--borderHi);
+  border-radius:var(--radius);max-width:400px;width:100%;
+  padding:clamp(32px,6vw,48px);
+  box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px var(--border);
+  position:relative;z-index:1;
+}
+.login-logo{
+  width:64px;height:64px;border-radius:18px;
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:900;font-size:28px;
+  color:#020e12;margin:0 auto 16px;
+  box-shadow:0 8px 30px rgba(0,212,200,.35);
+}
+.login-title{font-family:'Syne',sans-serif;font-weight:900;font-size:22px;text-align:center;margin-bottom:4px;}
+.login-sub{font-size:13px;color:var(--muted);text-align:center;margin-bottom:28px;}
+.preview-link{
+  display:block;text-align:center;margin-top:16px;
+  font-size:13px;color:var(--muted);cursor:pointer;
+  background:none;border:none;font-family:inherit;
+  text-decoration:underline;text-decoration-color:var(--muted);
+  transition:color .15s;
+}
+.preview-link:hover{color:var(--teal);}
+
+/* ══════════════════════════════════════════════════
+   CUSTOMER PAGE
+══════════════════════════════════════════════════ */
+#page-customer{position:relative;z-index:1;}
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  height:64px;padding:0 clamp(20px,5vw,52px);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-logo-icon{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:900;font-size:15px;color:#020e12;
+}
+.nav-logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;letter-spacing:-.5px;}
+.nav-actions{display:flex;align-items:center;gap:8px;}
+.preview-badge{
+  font-size:12px;background:var(--tealDim);color:var(--teal);
+  border-radius:100px;padding:4px 12px;font-weight:700;
+  border:1px solid var(--tealBrd);
+}
+/* hero */
+.hero{text-align:center;padding:clamp(70px,10vw,110px) clamp(20px,5vw,52px) 60px;max-width:860px;margin:0 auto;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--tealDim);border:1px solid var(--tealBrd);
+  border-radius:100px;padding:6px 18px;font-size:13px;color:var(--teal);
+  margin-bottom:28px;font-weight:600;
+}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 1.8s infinite;flex-shrink:0;}
+.hero-title{
+  font-family:'Syne',sans-serif;font-weight:900;
+  font-size:clamp(40px,7vw,76px);line-height:.97;
+  letter-spacing:-3px;margin-bottom:24px;
+}
+.hero-title-grad{
+  background:linear-gradient(130deg,var(--teal) 30%,#38d9f5 80%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{font-size:clamp(16px,2.5vw,19px);color:var(--muted);max-width:520px;margin:0 auto 40px;line-height:1.85;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+/* stats */
+.stats{display:flex;justify-content:center;gap:10px;padding:0 20px 60px;flex-wrap:wrap;}
+.stat-card{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:var(--radius);padding:18px 26px;text-align:center;min-width:100px;
+  transition:all .2s;
+}
+.stat-card:hover{border-color:var(--tealBrd);transform:translateY(-2px);}
+.stat-n{font-family:'Syne',sans-serif;font-weight:900;font-size:26px;color:var(--teal);letter-spacing:-1px;}
+.stat-l{font-size:12px;color:var(--muted);margin-top:3px;}
+/* plans */
+.plans-section{max-width:980px;margin:0 auto;padding:0 clamp(20px,4vw,40px) 80px;}
+.section-title{font-family:'Syne',sans-serif;font-weight:900;font-size:clamp(24px,4vw,36px);text-align:center;letter-spacing:-1px;margin-bottom:10px;}
+.section-sub{text-align:center;color:var(--muted);margin-bottom:40px;font-size:15px;}
+.plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;max-width:840px;margin:0 auto;}
+.plan-card{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:var(--radius);padding:28px;
+  display:flex;flex-direction:column;position:relative;transition:all .2s;
+}
+.plan-card:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(0,0,0,.4);}
+.plan-badge{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  color:#020e12;font-size:11px;font-weight:800;
+  padding:5px 16px;border-radius:100px;white-space:nowrap;letter-spacing:1px;
+}
+.plan-name{font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:18px;}
+.plan-price{font-family:'Syne',sans-serif;font-weight:900;font-size:42px;letter-spacing:-2px;margin-bottom:4px;line-height:1;}
+.plan-period{font-size:13px;color:var(--muted);}
+.plan-features{flex:1;margin:20px 0;display:flex;flex-direction:column;gap:10px;}
+.plan-feature{display:flex;gap:9px;font-size:14px;color:var(--text);align-items:flex-start;}
+.plan-check{flex-shrink:0;margin-top:1px;}
+/* footer */
+.site-footer{
+  border-top:1px solid var(--border);
+  padding:24px clamp(20px,5vw,52px);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.footer-links{display:flex;gap:16px;}
+.footer-link{font-size:13px;color:var(--muted);transition:color .15s;}
+.footer-link:hover{color:var(--teal);}
+
+/* ══════════════════════════════════════════════════
+   ADMIN PAGE
+══════════════════════════════════════════════════ */
+#page-admin{display:flex;height:100vh;overflow:hidden;}
+/* sidebar */
+.sidebar{
+  width:220px;flex-shrink:0;
+  background:var(--s1);border-left:1px solid var(--border);
+  display:flex;flex-direction:column;padding:18px 10px;
+}
+.sb-logo{padding:0 10px;margin-bottom:24px;}
+.sb-logo-row{display:flex;align-items:center;gap:9px;margin-bottom:3px;}
+.sb-logo-icon{
+  width:30px;height:30px;border-radius:9px;
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:900;font-size:13px;color:#020e12;
+}
+.sb-logo-name{font-family:'Syne',sans-serif;font-weight:800;font-size:15px;}
+.sb-sub{font-size:11px;color:var(--muted);padding-right:39px;}
+.sb-nav{flex:1;}
+.sb-btn{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:10px;border:none;
+  background:none;color:var(--text);cursor:pointer;
+  font-size:13px;font-family:inherit;font-weight:400;
+  width:100%;text-align:right;margin-bottom:2px;
+  transition:all .15s;
+}
+.sb-btn:hover{background:var(--tealDim);}
+.sb-btn.active{background:rgba(0,212,200,.1);color:var(--teal);font-weight:700;}
+.sb-footer{margin-top:auto;display:flex;flex-direction:column;gap:8px;}
+.mrr-card{background:var(--s2);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;}
+.mrr-label{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;}
+.mrr-value{font-family:'Syne',sans-serif;font-weight:900;font-size:22px;color:var(--teal);}
+.mrr-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+/* main area */
+.admin-main{flex:1;overflow:auto;min-width:0;display:flex;flex-direction:column;}
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  height:54px;padding:0 22px;
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+}
+.tab-bar{display:flex;gap:5px;overflow-x:auto;padding-bottom:1px;}
+.tab-bar::-webkit-scrollbar{display:none;}
+.tab-pill{
+  background:none;border:1px solid var(--border);color:var(--muted);
+  border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer;
+  font-family:inherit;font-weight:400;transition:all .15s;white-space:nowrap;
+}
+.tab-pill:hover{color:var(--teal);border-color:var(--tealBrd);}
+.tab-pill.active{background:var(--tealDim);border-color:var(--teal);color:var(--teal);font-weight:700;}
+.topbar-right{display:flex;gap:8px;align-items:center;}
+.loading-spin{width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--teal);border-radius:50%;animation:spin 1s linear infinite;}
+/* content */
+.admin-content{flex:1;overflow:auto;padding:22px clamp(14px,3vw,30px) 60px;}
+/* kpi grid */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:13px;margin-bottom:22px;}
+.kpi-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:18px;}
+.kpi-icon{font-size:22px;margin-bottom:10px;}
+.kpi-val{font-family:'Syne',sans-serif;font-weight:900;font-size:clamp(22px,3vw,28px);letter-spacing:-.5px;line-height:1;margin-bottom:4px;}
+.kpi-label{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:2px;}
+.kpi-sub{font-size:11px;color:var(--muted);opacity:.7;line-height:1.4;}
+/* section header */
+.sec-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:12px;}
+.sec-title{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;}
+.sec-sub{color:var(--muted);font-size:13px;margin-top:2px;}
+/* table rows */
+.row-item{
+  background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);
+  padding:13px 18px;display:flex;align-items:center;gap:12px;
+  flex-wrap:wrap;margin-bottom:8px;cursor:pointer;
+  transition:background .14s,border-color .14s;
+}
+.row-item:hover{background:rgba(0,212,200,.04);border-color:var(--tealBrd);}
+.row-item.no-hover{cursor:default;}
+.row-item.no-hover:hover{background:var(--card-bg);border-color:var(--border);}
+.avatar{
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:900;flex-shrink:0;
+}
+.av-teal{background:rgba(0,212,200,.2);color:var(--teal);}
+.av-purple{background:rgba(206,147,216,.2);color:var(--purple);}
+.av-muted{background:rgba(255,255,255,.06);color:var(--muted);}
+.row-name{font-weight:700;font-size:14px;}
+.row-sub{color:var(--muted);font-size:12px;}
+.row-badges{display:flex;gap:7px;align-items:center;flex-wrap:wrap;}
+.row-actions{display:flex;gap:7px;flex-shrink:0;}
+.row-amount{font-family:'Syne',sans-serif;font-weight:800;font-size:15px;}
+/* filter bar */
+.filter-bar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.filter-pill{
+  padding:6px 14px;border-radius:9px;border:1.5px solid var(--border);
+  background:none;color:var(--muted);cursor:pointer;
+  font-family:inherit;font-size:13px;font-weight:600;transition:all .15s;
+}
+.filter-pill.active{border-color:var(--teal);background:var(--tealDim);color:var(--teal);}
+.search-inp{
+  background:var(--s3);color:var(--text);
+  border:1.5px solid var(--border);border-radius:9px;
+  padding:9px 13px;font-size:13px;outline:none;
+  transition:border-color .18s;font-family:inherit;
+  width:200px;
+}
+.search-inp:focus{border-color:var(--teal);}
+/* progress bar */
+.prog-wrap{flex:1;min-width:80px;max-width:130px;}
+.prog-bar{height:4px;background:var(--s1);border-radius:100px;overflow:hidden;margin-bottom:3px;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:100px;transition:width .6s ease;}
+.prog-pct{font-size:10px;color:var(--muted);}
+/* code mono */
+.code-text{font-size:15px;font-weight:700;letter-spacing:1.5px;color:var(--teal);}
+/* empty state */
+.empty{text-align:center;padding:50px 20px;color:var(--muted);font-size:14px;}
+.empty-icon{font-size:36px;margin-bottom:10px;opacity:.5;}
+/* chart */
+.chart-wrap{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:14px;}
+.chart-title{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:18px;}
+.chart-bars{display:flex;align-items:flex-end;gap:10px;height:90px;}
+.chart-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.chart-bar{width:100%;border-radius:5px 5px 0 0;min-height:4px;transition:height .7s ease;}
+.chart-lbl{font-size:11px;color:var(--muted);}
+.chart-val{font-size:11px;font-weight:700;}
+
+/* ─── USER DETAIL MODAL ──────────────────────────────────── */
+.detail-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);font-size:14px;}
+.detail-key{color:var(--muted);}
+.detail-val{font-weight:600;}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px;}
+.action-full{grid-column:1/-1;}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media(max-width:840px){
+  .sidebar{display:none;}
+  .kpi-grid{grid-template-columns:1fr 1fr;}
+  .plans-grid{grid-template-columns:1fr;}
+  .hide-sm{display:none!important;}
+  .admin-content{padding:16px 14px 80px;}
+  /* mobile bottom nav */
+  .mob-nav{display:flex!important;}
+  #page-admin{flex-direction:column;}
+  .admin-main{flex:1;overflow:auto;}
+}
+@media(min-width:841px){.mob-nav{display:none!important;}}
+.mob-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+  padding-bottom:max(10px,env(safe-area-inset-bottom));
+  padding-top:8px;
+  display:none;justify-content:space-around;z-index:100;
+}
+.mob-btn{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:none;border:none;color:var(--muted);
+  font-family:inherit;font-size:10px;font-weight:600;
+  cursor:pointer;min-width:54px;padding:4px 8px;transition:color .15s;
+}
+.mob-btn.active{color:var(--teal);}
+.mob-icon{font-size:20px;}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="radial-top"></div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- CONFIRM OVERLAY -->
+<div id="confirm-overlay" class="overlay hidden">
+  <div class="modal" style="max-width:380px">
+    <div class="confirm-icon">⛔</div>
+    <div class="confirm-title" id="confirm-title"></div>
+    <div class="confirm-desc" id="confirm-desc"></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-ghost btn-full" onclick="closeConfirm()">إلغاء</button>
+      <button class="btn-danger btn-full" id="confirm-ok-btn" style="padding:11px;font-size:14px"></button>
+    </div>
+  </div>
+</div>
+
+<!-- USER DETAIL OVERLAY -->
+<div id="user-overlay" class="overlay hidden">
+  <div class="modal" id="user-modal-content"></div>
+</div>
+
+<!-- GENERIC FORM MODAL -->
+<div id="form-overlay" class="overlay hidden">
+  <div class="modal" id="form-modal-content"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     PAGE: LOGIN
+══════════════════════════════════════════════════ -->
+<div id="page-login" class="page active">
+  <div class="login-box fadeUp">
+    <div class="login-logo">A</div>
+    <h1 class="login-title">Admin Panel</h1>
+    <p class="login-sub">365 UI/UX · محمي بكلمة سر</p>
+
+    <div class="field">
+      <label>كلمة المرور</label>
+      <div class="pw-wrap">
+        <input type="password" id="pw-input" class="inp inp-pw" placeholder="أدخل كلمة المرور"
+          onkeydown="if(event.key==='Enter')doLogin()"/>
+        <button class="pw-eye" id="pw-eye-btn" onclick="togglePw()" title="إظهار / إخفاء">
+          <svg id="eye-show" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          <svg id="eye-hide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </button>
+      </div>
+      <div class="pw-err hidden" id="pw-err">✕ كلمة المرور غلط</div>
+    </div>
+
+    <button class="btn-teal btn-full" style="padding:14px;font-size:15px;border-radius:12px;font-family:'Syne',sans-serif;font-weight:800" onclick="doLogin()">
+      دخول →
+    </button>
+    <button class="preview-link" onclick="showPage('customer')">عرض صفحة العملاء ←</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     PAGE: CUSTOMER PREVIEW
+══════════════════════════════════════════════════ -->
+<div id="page-customer" class="page">
+  <nav class="nav">
+    <div class="nav-logo">
+      <div class="nav-logo-icon">3</div>
+      <span class="nav-logo-text">365 UI/UX</span>
+    </div>
+    <div class="nav-actions">
+      <span class="preview-badge">👁 معاينة</span>
+      <button class="btn-ghost btn-sm" onclick="showPage('login')">← الأدمن</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-badge fadeUp">
+      <span class="hero-dot"></span>
+      ٣٦٥ يوم · مساعد ذكي · مجاني تماماً
+    </div>
+    <h1 class="hero-title fadeUp-1">
+      احترف تصميم<br/>
+      <span class="hero-title-grad">الواجهات.</span>
+    </h1>
+    <p class="hero-sub fadeUp-2">
+      تحدٍّ تصميمي جديد كل يوم. مساعد Claude يشرح ويوجّهك. شهادات حقيقية عند الإكمال.
+      <br/><strong style="color:var(--text)">+٢٤٠٠ مصمم</strong> يستخدمونه الآن.
+    </p>
+    <div class="hero-btns fadeUp-3">
+      <button class="btn-teal" style="font-size:16px;padding:14px 36px;border-radius:14px;font-family:'Syne',sans-serif;font-weight:800">ابدأ مجاناً ←</button>
+      <button class="btn-ghost" style="font-size:15px;padding:13px 28px;border-radius:14px">💼 وظائف تصميم</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card"><div class="stat-n">٣٦٥</div><div class="stat-l">تحدٍّ</div></div>
+    <div class="stat-card"><div class="stat-n">٤</div><div class="stat-l">مستويات</div></div>
+    <div class="stat-card"><div class="stat-n">٢٠+</div><div class="stat-l">مجال</div></div>
+    <div class="stat-card"><div class="stat-n">AI</div><div class="stat-l">مساعد ذكي</div></div>
+  </div>
+
+  <div class="plans-section">
+    <h2 class="section-title">اختر <span style="color:var(--teal)">خطتك</span></h2>
+    <p class="section-sub">ابدأ مجاناً · اترقَّ في أي وقت · إلغاء بدون قيود</p>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-name" style="color:var(--muted)">مجاني</div>
+        <div class="plan-price">$0</div>
+        <div class="plan-period">للأبد</div>
+        <ul class="plan-features">
+          <li class="plan-feature"><span class="plan-check" style="color:var(--muted)">–</span>تحدي يومي</li>
+          <li class="plan-feature"><span class="plan-check" style="color:var(--muted)">–</span>تتبع التقدم</li>
+          <li class="plan-feature"><span class="plan-check" style="color:var(--muted)">–</span>لوحة الصدارة</li>
+        </ul>
+        <button class="btn-ghost btn-full" style="padding:12px;border-radius:12px">ابدأ مجاناً</button>
+      </div>
+
+      <div class="plan-card card-featured">
+        <div class="plan-badge">⭐ الأكثر شعبية</div>
+        <div class="plan-name" style="color:var(--teal)">Pro</div>
+        <div style="display:flex;align-items:baseline;gap:4px;margin-bottom:20px">
+          <div class="plan-price">$9</div>
+          <div class="plan-period" style="margin-right:4px">/شهر</div>
+        </div>
+        <ul class="plan-features">
+          <li class="plan-feature"><span class="plan-check" style="color:var(--teal)">✓</span>🤖 Claude AI بلا حدود</li>
+          <li class="plan-feature"><span class="plan-check" style="color:var(--teal)">✓</span>📬 إشعار يومي واتساب</li>
+          <li class="plan-feature"><span class="plan-check" style="color:var(--teal)">✓</span>🏆 شهادات رقمية</li>
+          <li class="plan-feature"><span class="plan-check" style="color:var(--teal)">✓</span>📊 إحصائيات متقدمة</li>
+          <li class="plan-feature"><span class="plan-check" style="color:var(--teal)">✓</span>💼 تصدير PDF</li>
+        </ul>
+        <button class="btn-teal btn-full" style="padding:13px;border-radius:12px;font-family:'Syne',sans-serif;font-weight:800">ابدأ Pro — $9/شهر →</button>
+        <div style="text-align:center;font-size:11px;color:var(--muted);margin-top:10px">💳 Stripe · Paymob · Fawry · Vodafone Cash</div>
+      </div>
+
+      <div class="plan-card" style="border-color:rgba(206,147,216,.3)">
+        <div class="plan-name" style="color:var(--purple)">Lifetime 💎</div>
+        <div class="plan-price">$79</div>
+        <div class="plan-period">مرة واحدة فقط</div>
+        <ul class="plan-features">
+          <li class="plan-feature"><span class="plan-check" style="color:var(--purple)">✓</span>كل شيء في Pro</li>
+          <li class="plan-feature"><span class="plan-check" style="color:var(--purple)">✓</span>وصول مدى الحياة</li>
+          <li class="plan-feature"><span class="plan-check" style="color:var(--purple)">✓</span>كل الميزات القادمة</li>
+          <li class="plan-feature"><span class="plan-check" style="color:var(--purple)">✓</span>دعم مباشر من المؤسس</li>
+        </ul>
+        <button class="btn-ghost btn-full" style="padding:12px;border-radius:12px;border-color:rgba(206,147,216,.4);color:var(--purple)">اشترِ الآن → $79</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span style="font-size:13px;color:var(--muted)">365 UI/UX © 2026 — Ahmed Studio</span>
+    <div class="footer-links">
+      <a href="#" class="footer-link">Twitter</a>
+      <a href="#" class="footer-link">LinkedIn</a>
+      <a href="#" class="footer-link">Instagram</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     PAGE: ADMIN
+══════════════════════════════════════════════════ -->
+<div id="page-admin" class="page">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-row">
+        <div class="sb-logo-icon">A</div>
+        <span class="sb-logo-name">Admin</span>
+      </div>
+      <div class="sb-sub">365 UI/UX</div>
+    </div>
+    <nav class="sb-nav">
+      <button class="sb-btn active" data-tab="overview" onclick="switchTab('overview',this)">📊 Overview</button>
+      <button class="sb-btn" data-tab="users" onclick="switchTab('users',this)">👥 المستخدمون</button>
+      <button class="sb-btn" data-tab="revenue" onclick="switchTab('revenue',this)">💰 الإيرادات</button>
+      <button class="sb-btn" data-tab="codes" onclick="switchTab('codes',this)">🎟️ الكوبونات</button>
+      <button class="sb-btn" data-tab="jobs" onclick="switchTab('jobs',this)">💼 الوظائف</button>
+    </nav>
+    <div class="sb-footer">
+      <div class="mrr-card">
+        <div class="mrr-label">MRR</div>
+        <div class="mrr-value" id="sb-mrr">$0</div>
+        <div class="mrr-sub" id="sb-mrr-sub">0 Pro × $9</div>
+      </div>
+      <button class="btn-ghost btn-sm btn-full" onclick="showPage('customer')">👁 عرض الموقع</button>
+      <button class="btn-ghost btn-sm btn-full" onclick="doLogout()">🔒 خروج</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+    <div class="topbar">
+      <div class="tab-bar" id="topbar-tabs">
+        <button class="tab-pill active" data-tab="overview" onclick="switchTab('overview',this)">📊 Overview</button>
+        <button class="tab-pill" data-tab="users" onclick="switchTab('users',this)">👥 المستخدمون</button>
+        <button class="tab-pill" data-tab="revenue" onclick="switchTab('revenue',this)">💰 الإيرادات</button>
+        <button class="tab-pill" data-tab="codes" onclick="switchTab('codes',this)">🎟️ الكوبونات</button>
+        <button class="tab-pill" data-tab="jobs" onclick="switchTab('jobs',this)">💼 الوظائف</button>
+      </div>
+      <div class="topbar-right">
+        <div class="loading-spin hidden" id="loading-spin"></div>
+        <button class="btn-ghost btn-sm" onclick="loadAll()">↻ تحديث</button>
+      </div>
+    </div>
+
+    <div class="admin-content" id="admin-content">
+      <!-- rendered by JS -->
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mob-nav">
+    <button class="mob-btn active" data-tab="overview" onclick="switchTab('overview',this)"><span class="mob-icon">📊</span>Overview</button>
+    <button class="mob-btn" data-tab="users" onclick="switchTab('users',this)"><span class="mob-icon">👥</span>Users</button>
+    <button class="mob-btn" data-tab="revenue" onclick="switchTab('revenue',this)"><span class="mob-icon">💰</span>Revenue</button>
+    <button class="mob-btn" data-tab="codes" onclick="switchTab('codes',this)"><span class="mob-icon">🎟️</span>Codes</button>
+    <button class="mob-btn" data-tab="jobs" onclick="switchTab('jobs',this)"><span class="mob-icon">💼</span>Jobs</button>
+  </nav>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   CONFIG
+═══════════════════════════════════════════════════ */
+const SUPA_URL  = 'https://qavuidovpwxqvozogelu.supabase.co';
+const SUPA_KEY  = 'sb_publishable_rjiYyXY19SPRy84onJ3KJA_aUlkvImz';
+const ADMIN_PW  = 'YousefUi/Ux2311';
+
+/* ═══════════════════════════════════════════════════
+   SUPABASE API
+═══════════════════════════════════════════════════ */
+async function supa(method, table, body, qs='') {
+  const url = `${SUPA_URL}/rest/v1/${table}${qs?'?'+qs:''}`;
+  const r = await fetch(url, {
+    method,
+    headers:{
+      'apikey': SUPA_KEY,
+      'Authorization':'Bearer '+SUPA_KEY,
+      'Content-Type':'application/json',
+      'Prefer':'return=representation'
+    },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if(!r.ok) throw new Error(await r.text());
+  const t = await r.text(); return t ? JSON.parse(t) : [];
+}
+const api = {
+  list:   (t,qs='order=created_at.desc') => supa('GET',t,null,qs),
+  create: (t,b) => supa('POST',t,b),
+  patch:  (t,id,b) => supa('PATCH',t,b,'id=eq.'+id),
+  remove: (t,id) => supa('DELETE',t,null,'id=eq.'+id),
+};
+
+/* ═══════════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════════ */
+let S = { users:[], payments:[], codes:[], jobs:[], currentTab:'overview' };
+
+/* ═══════════════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════════════ */
+let toastTimer;
+function toast(msg, ok=true) {
+  const el = document.getElementById('toast');
+  clearTimeout(toastTimer);
+  el.textContent = (ok?'✓ ':'✕ ') + msg;
+  el.className = 'show ' + (ok?'ok':'err');
+  toastTimer = setTimeout(()=>{ el.className=''; }, 3400);
+}
+
+/* ═══════════════════════════════════════════════════
+   PAGE SWITCHING
+═══════════════════════════════════════════════════ */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg = document.getElementById('page-'+id);
+  if(pg) { pg.classList.add('active'); window.scrollTo(0,0); }
+}
+
+/* ═══════════════════════════════════════════════════
+   LOGIN
+═══════════════════════════════════════════════════ */
+function togglePw() {
+  const inp = document.getElementById('pw-input');
+  const show = document.getElementById('eye-show');
+  const hide = document.getElementById('eye-hide');
+  const btn  = document.getElementById('pw-eye-btn');
+  const isText = inp.type === 'text';
+  inp.type = isText ? 'password' : 'text';
+  show.style.display = isText ? '' : 'none';
+  hide.style.display = isText ? 'none' : '';
+  btn.classList.toggle('active', !isText);
+}
+
+function doLogin() {
+  const val = document.getElementById('pw-input').value;
+  const err = document.getElementById('pw-err');
+  const box = document.querySelector('.login-box');
+  if(val === ADMIN_PW) {
+    err.classList.add('hidden');
+    showPage('admin');
+    loadAll();
+  } else {
+    err.classList.remove('hidden');
+    box.classList.remove('shake');
+    void box.offsetWidth; // reflow
+    box.classList.add('shake');
+    setTimeout(()=>box.classList.remove('shake'),500);
+  }
+}
+function doLogout() { showPage('login'); document.getElementById('pw-input').value=''; }
+
+/* ═══════════════════════════════════════════════════
+   LOAD DATA
+═══════════════════════════════════════════════════ */
+async function loadAll() {
+  const spin = document.getElementById('loading-spin');
+  spin.classList.remove('hidden');
+  try {
+    const [u,p,c,j] = await Promise.all([
+      api.list('admin_users'),
+      api.list('admin_payments'),
+      api.list('admin_codes'),
+      api.list('admin_jobs'),
+    ]);
+    S.users=u; S.payments=p; S.codes=c; S.jobs=j;
+    updateMrr();
+    renderTab(S.currentTab);
+  } catch(e) { toast('خطأ: '+e.message, false); }
+  spin.classList.add('hidden');
+}
+
+function updateMrr() {
+  const pro = S.users.filter(u=>u.plan==='pro');
+  const mrr = pro.length * 9;
+  const el = document.getElementById('sb-mrr');
+  const sub = document.getElementById('sb-mrr-sub');
+  if(el) el.textContent = '$'+mrr;
+  if(sub) sub.textContent = pro.length+' Pro × $9';
+}
+
+/* ═══════════════════════════════════════════════════
+   TAB SWITCHING
+═══════════════════════════════════════════════════ */
+function switchTab(tab, btn) {
+  S.currentTab = tab;
+  // sidebar + topbar + mobile
+  document.querySelectorAll('.sb-btn,.tab-pill,.mob-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.tab===tab);
+  });
+  renderTab(tab);
+}
+
+/* ═══════════════════════════════════════════════════
+   DERIVED STATS
+═══════════════════════════════════════════════════ */
+function stats() {
+  const proU    = S.users.filter(u=>u.plan==='pro');
+  const lifeU   = S.users.filter(u=>u.plan==='lifetime');
+  const freeU   = S.users.filter(u=>u.plan==='free');
+  const mrr     = proU.length * 9;
+  const lifeRev = lifeU.length * 79;
+  const jobRev  = S.payments.filter(p=>p.plan==='job'&&p.status==='paid').reduce((s,p)=>s+Number(p.amount),0);
+  const paidTot = S.payments.filter(p=>p.status==='paid').reduce((s,p)=>s+Number(p.amount),0);
+  const conv    = S.users.length ? Math.round((proU.length+lifeU.length)/S.users.length*100) : 0;
+  return {proU,lifeU,freeU,mrr,lifeRev,jobRev,paidTot,conv};
+}
+
+/* ═══════════════════════════════════════════════════
+   RENDER HELPERS
+═══════════════════════════════════════════════════ */
+function planPill(p)  { return `<span class="pill pill-${p||'free'}">${p||'free'}</span>`; }
+function statPill(s)  { return `<span class="pill pill-${s||'active'}">${s||'active'}</span>`; }
+function avatarDiv(name,plan,size=38) {
+  const cls = plan==='pro'?'av-teal':plan==='lifetime'?'av-purple':'av-muted';
+  return `<div class="avatar ${cls}" style="width:${size}px;height:${size}px;font-size:${size*.4}px">${(name||'?')[0].toUpperCase()}</div>`;
+}
+function fmtDate(d) { try{ return new Date(d).toLocaleDateString('ar-EG'); }catch{ return d||''; } }
+function kpiCard(icon,val,label,sub,color) {
+  return `<div class="kpi-card">
+    <div class="kpi-icon">${icon}</div>
+    <div class="kpi-val" style="color:${color}">${val}</div>
+    <div class="kpi-label">${label}</div>
+    <div class="kpi-sub">${sub}</div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════════════════
+   RENDER TABS
+═══════════════════════════════════════════════════ */
+function renderTab(tab) {
+  const el = document.getElementById('admin-content');
+  if(!el) return;
+  const {proU,lifeU,freeU,mrr,lifeRev,jobRev,paidTot,conv} = stats();
+
+  if(tab==='overview')  el.innerHTML = renderOverview(proU,lifeU,freeU,mrr,lifeRev,jobRev,paidTot,conv);
+  else if(tab==='users')   el.innerHTML = renderUsers();
+  else if(tab==='revenue') el.innerHTML = renderRevenue(mrr,lifeRev,jobRev,paidTot);
+  else if(tab==='codes')   el.innerHTML = renderCodes();
+  else if(tab==='jobs')    el.innerHTML = renderJobs(jobRev);
+}
+
+/* ── OVERVIEW ─────────────────────────────────────────────── */
+function renderOverview(proU,lifeU,freeU,mrr,lifeRev,jobRev,paidTot,conv) {
+  const annual = mrr*12+lifeRev+jobRev;
+  const teal='var(--teal)',purple='var(--purple)',amber='var(--amber)',green='var(--green)',blue='var(--blue)',red='var(--red)';
+  const latestPays = S.payments.slice(0,6).map(p=>`
+    <div class="row-item no-hover">
+      <span style="font-size:18px">${p.country_flag||'🌍'}</span>
+      <div style="flex:1;min-width:100px">
+        <div class="row-name">${p.user_name||''}</div>
+        <div class="row-sub">${p.method||''} · ${fmtDate(p.created_at)}</div>
+      </div>
+      ${planPill(p.plan)}
+      <div class="row-amount" style="color:${p.status==='paid'?'var(--teal)':'var(--red)'}">${p.status==='paid'?'+$'+p.amount:'فشل'}</div>
+    </div>`).join('') || `<div class="empty"><div class="empty-icon">📭</div>لا توجد دفعات بعد</div>`;
+
+  // bar chart
+  const plans = [{l:'Free',v:freeU.length,c:'var(--muted)'},{l:'Pro',v:proU.length,c:'var(--teal)'},{l:'Life',v:lifeU.length,c:'var(--purple)'}];
+  const maxv = Math.max(...plans.map(p=>p.v),1);
+  const bars = plans.map(p=>`
+    <div class="chart-bar-col">
+      <div class="chart-val" style="color:${p.c}">${p.v}</div>
+      <div class="chart-bar" style="height:${Math.round(p.v/maxv*80)}px;background:linear-gradient(180deg,${p.c},${p.c}88)"></div>
+      <div class="chart-lbl">${p.l}</div>
+    </div>`).join('');
+
+  const empty = S.users.length===0 ? `<div class="card card-teal" style="padding:24px;margin-bottom:22px;text-align:center">
+    <div style="font-size:28px;margin-bottom:8px">📭</div>
+    <div style="font-weight:700;font-size:15px;margin-bottom:6px">لا توجد بيانات بعد</div>
+    <div style="color:var(--muted);font-size:13px">أضف مستخدمين أو دفعات لترى الإحصائيات</div>
+  </div>` : '';
+
+  return `
+    <div class="sec-hdr"><div><div class="sec-title">لوحة التحكم</div><div class="sec-sub">بيانات حقيقية من Supabase</div></div></div>
+    ${empty}
+    <div class="kpi-grid">
+      ${kpiCard('🔄','$'+mrr,'MRR الشهري',proU.length+' مشترك × $9',teal)}
+      ${kpiCard('💎','$'+lifeRev,'Lifetime',lifeU.length+' عضو × $79',purple)}
+      ${kpiCard('💼','$'+jobRev,'Job Board','إعلانات وظائف',blue)}
+      ${kpiCard('💰','$'+paidTot,'إجمالي الإيرادات','كل الوقت',amber)}
+      ${kpiCard('📈','$'+annual.toLocaleString(),'توقع السنة','بناءً على MRR',green)}
+      ${kpiCard('🎯',conv+'%','معدل التحويل','مجاني → مدفوع','#ec4899')}
+      ${kpiCard('👥',S.users.length,'المستخدمون',freeU.length+' م · '+proU.length+' pro · '+lifeU.length+' life','var(--text)')}
+      ${kpiCard('✅',S.payments.filter(p=>p.status==='paid').length,'الدفعات الناجحة','معاملة',green)}
+    </div>
+    ${S.users.length>0?`<div class="chart-wrap"><div class="chart-title">📊 توزيع الخطط</div><div class="chart-bars">${bars}</div></div>`:''}
+    <div class="card" style="overflow:hidden">
+      <div style="padding:14px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+        <span style="font-weight:700;font-size:14px">⚡ آخر الدفعات</span>
+        <button class="btn-teal btn-sm" onclick="openNewPay()">+ تسجيل دفعة</button>
+      </div>
+      <div style="padding:6px 0">${latestPays}</div>
+    </div>`;
+}
+
+/* ── USERS ─────────────────────────────────────────────────── */
+function renderUsers(search='',filter='all') {
+  const s = (search||'').toLowerCase();
+  let list = S.users.filter(u=>{
+    const m = !s || (u.name||'').toLowerCase().includes(s) || (u.email||'').toLowerCase().includes(s);
+    const f = filter==='all' || u.plan===filter || u.status===filter;
+    return m && f;
+  });
+  const {proU,lifeU,freeU} = stats();
+  const rows = list.map(u=>`
+    <div class="row-item" onclick="openUserDetail('${u.id}')">
+      ${avatarDiv(u.name,u.plan)}
+      <div style="flex:1;min-width:130px">
+        <div class="row-name">${u.name||''}</div>
+        <div class="row-sub">${u.email||''}</div>
+      </div>
+      <div class="row-badges hide-sm">
+        ${planPill(u.plan)} ${statPill(u.status||'active')}
+        <span style="font-size:12px;color:var(--muted)">${u.country||''}</span>
+      </div>
+      <div class="row-amount" style="color:${Number(u.total_paid)>0?'var(--teal)':'var(--muted)'}">$${u.total_paid||0}</div>
+    </div>`).join('') || `<div class="empty"><div class="empty-icon">👥</div>لا يوجد مستخدمون</div>`;
+
+  return `
+    <div class="sec-hdr">
+      <div><div class="sec-title">المستخدمون</div><div class="sec-sub">${list.length} من ${S.users.length}</div></div>
+      <button class="btn-teal btn-sm" onclick="openNewUser()">+ مستخدم جديد</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+      <input class="search-inp" placeholder="ابحث…" value="${search}" oninput="rerenderUsers(this.value,document.getElementById('ufilter').value)" id="usearch"/>
+      <select class="inp" id="ufilter" style="width:130px;padding:9px 12px;font-size:13px;border-radius:9px" onchange="rerenderUsers(document.getElementById('usearch').value,this.value)">
+        <option value="all">الكل</option>
+        <option value="free">مجاني</option>
+        <option value="pro">Pro</option>
+        <option value="lifetime">Lifetime</option>
+        <option value="suspended">موقوف</option>
+      </select>
+    </div>
+    <div class="filter-bar">
+      ${[['all','الكل',S.users.length],['free','مجاني',freeU.length],['pro','Pro',proU.length],['lifetime','Lifetime',lifeU.length]].map(([v,l,n])=>`
+        <button class="filter-pill ${filter===v?'active':''}" onclick="rerenderUsers(document.getElementById('usearch')?document.getElementById('usearch').value:'','${v}')">${l} (${n})</button>`).join('')}
+    </div>
+    <div>${rows}</div>`;
+}
+
+function rerenderUsers(search,filter) {
+  const el = document.getElementById('admin-content');
+  if(el) el.innerHTML = renderUsers(search, filter||'all');
+}
+
+/* ── REVENUE ────────────────────────────────────────────────── */
+function renderRevenue(mrr,lifeRev,jobRev,paidTot) {
+  const teal='var(--teal)',purple='var(--purple)',amber='var(--amber)',green='var(--green)',blue='var(--blue)';
+  const rows = S.payments.map((p,i)=>`
+    <div class="row-item no-hover">
+      <span style="font-size:18px">${p.country_flag||'🌍'}</span>
+      <div style="flex:1;min-width:100px">
+        <div class="row-name">${p.user_name||''}</div>
+        <div class="row-sub hide-sm">${p.user_email||''} · ${p.method||''} · ${fmtDate(p.created_at)}</div>
+        <div class="row-sub" style="display:none" id="rsub-${i}">${p.method||''} · ${fmtDate(p.created_at)}</div>
+      </div>
+      ${planPill(p.plan)}
+      <div class="row-amount" style="color:${p.status==='paid'?'var(--teal)':'var(--red)'}">
+        ${p.status==='paid'?'+$'+p.amount:'فشل'}
+      </div>
+    </div>`).join('') || `<div class="empty"><div class="empty-icon">💳</div>لا توجد دفعات</div>`;
+
+  return `
+    <div class="sec-hdr">
+      <div><div class="sec-title">الإيرادات</div><div class="sec-sub">${S.payments.length} معاملة</div></div>
+      <button class="btn-teal btn-sm" onclick="openNewPay()">+ تسجيل دفعة</button>
+    </div>
+    <div class="kpi-grid" style="margin-bottom:22px">
+      ${kpiCard('🔄','$'+mrr,'MRR','شهري متكرر',teal)}
+      ${kpiCard('💎','$'+lifeRev,'Lifetime','دفعة واحدة',purple)}
+      ${kpiCard('💼','$'+jobRev,'Job Board','إعلانات',blue)}
+      ${kpiCard('💰','$'+paidTot,'الإجمالي','كل الوقت',amber)}
+      ${kpiCard('📈','$'+(mrr*12+lifeRev+jobRev).toLocaleString(),'إيراد سنوي متوقع','ARR',green)}
+    </div>
+    <div class="card" style="overflow:hidden">
+      <div style="padding:14px 20px;border-bottom:1px solid var(--border);font-weight:700;font-size:14px">💳 كل الدفعات</div>
+      <div style="padding:6px 0">${rows}</div>
+    </div>`;
+}
+
+/* ── CODES ──────────────────────────────────────────────────── */
+function renderCodes() {
+  const rows = S.codes.map(c=>{
+    const pct = Math.min(100,Math.round((c.uses||0)/c.max_uses*100));
+    return `<div class="row-item no-hover" style="opacity:${c.active?1:.5}">
+      <span class="code-text">${c.code||''}</span>
+      <div style="flex:1;min-width:120px">
+        <div style="font-weight:600;font-size:13px;margin-bottom:2px">${c.discount}${c.type==='percent'?'%':'$'} خصم</div>
+        <div class="row-sub">${c.uses||0}/${c.max_uses} استخدام · ${c.expiry||''} · إيراد: <span style="color:var(--teal)">$${c.revenue||0}</span></div>
+      </div>
+      <div class="prog-wrap hide-sm">
+        <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+        <div class="prog-pct">${pct}%</div>
+      </div>
+      <div class="row-actions">
+        <button class="btn-ghost btn-sm" style="border-color:${c.active?'var(--tealBrd)':'var(--border)'};color:${c.active?'var(--teal)':'var(--muted)'}" onclick="toggleCode('${c.id}',${c.active})">${c.active?'تعطيل':'تفعيل'}</button>
+        <button class="btn-danger btn-sm" onclick="confirmDeleteCode('${c.id}','${c.code}')">🗑</button>
+      </div>
+    </div>`;
+  }).join('') || `<div class="empty"><div class="empty-icon">🎟️</div>لا توجد كوبونات</div>`;
+
+  return `
+    <div class="sec-hdr">
+      <div><div class="sec-title">الكوبونات</div><div class="sec-sub">${S.codes.filter(c=>c.active).length} نشط · ${S.codes.length} إجمالي</div></div>
+      <button class="btn-teal btn-sm" onclick="openNewCode()">+ كوبون جديد</button>
+    </div>
+    <div>${rows}</div>`;
+}
+
+/* ── JOBS ───────────────────────────────────────────────────── */
+function renderJobs(jobRev) {
+  const rows = S.jobs.map(j=>`
+    <div class="row-item no-hover">
+      <div class="avatar av-teal" style="width:44px;height:44px;border-radius:12px;font-size:18px">${(j.company||'?')[0].toUpperCase()}</div>
+      <div style="flex:1;min-width:130px">
+        <div class="row-name">${j.role||''}</div>
+        <div class="row-sub">${j.company||''} · ${j.salary||''} · ${fmtDate(j.created_at)}</div>
+      </div>
+      <div class="row-badges hide-sm">
+        <span class="pill pill-free">${j.type||''}</span>
+        ${j.remote?'<span class="pill pill-pro">Remote</span>':''}
+        <span class="pill ${j.active?'pill-active':'pill-suspended'}">${j.active?'نشط':'متوقف'}</span>
+      </div>
+      <div class="row-actions">
+        <button class="btn-ghost btn-sm" onclick="toggleJob('${j.id}',${j.active})">${j.active?'إيقاف':'تفعيل'}</button>
+        <button class="btn-danger btn-sm" onclick="confirmDeleteJob('${j.id}','${j.role}')">🗑</button>
+      </div>
+    </div>`).join('') || `<div class="empty"><div class="empty-icon">💼</div>لا توجد وظائف</div>`;
+
+  return `
+    <div class="sec-hdr">
+      <div><div class="sec-title">Job Board</div><div class="sec-sub">${S.jobs.filter(j=>j.active).length} نشط · $${jobRev} إيراد</div></div>
+      <button class="btn-teal btn-sm" onclick="openNewJob()">+ وظيفة جديدة</button>
+    </div>
+    <div>${rows}</div>`;
+}
+
+/* ═══════════════════════════════════════════════════
+   USER DETAIL MODAL
+═══════════════════════════════════════════════════ */
+function openUserDetail(id) {
+  const u = S.users.find(x=>x.id===id); if(!u) return;
+  const ov = document.getElementById('user-overlay');
+  const mo = document.getElementById('user-modal-content');
+  mo.innerHTML = `
+    <div class="modal-header">
+      <h3 class="modal-title">تفاصيل المستخدم</h3>
+      <button class="modal-close" onclick="closeUserModal()">×</button>
+    </div>
+    <div style="display:flex;gap:14px;align-items:center;margin-bottom:22px">
+      ${avatarDiv(u.name,u.plan,54)}
+      <div>
+        <div style="font-weight:700;font-size:16px;margin-bottom:2px">${u.name||''}</div>
+        <div style="color:var(--muted);font-size:13px">${u.email||''}</div>
+      </div>
+    </div>
+    ${[['الخطة',planPill(u.plan)],['الحالة',statPill(u.status||'active')],['الدولة',u.country||'—'],['التحديات',(u.completions||0)+' / 365'],['المدفوع','<span style="color:'+(Number(u.total_paid)>0?'var(--teal)':'var(--muted)')+'">$'+（u.total_paid||0）+'</span>'],['الانضمام',fmtDate(u.created_at)]].map(([k,v])=>`
+      <div class="detail-row"><span class="detail-key">${k}</span><span class="detail-val">${v}</span></div>`).join('')}
+    <div class="action-grid">
+      ${(u.status||'active')==='active'
+        ?`<button class="btn-danger" onclick="userAction('${u.id}','suspend')">⏸ تعليق</button>`
+        :`<button class="btn-ghost" style="color:var(--green);border-color:rgba(0,230,118,.4)" onclick="userAction('${u.id}','activate')">▶ تفعيل</button>`}
+      ${u.plan==='free'?`<button class="btn-teal" onclick="userAction('${u.id}','pro')">⬆ ترقية Pro</button>`:''}
+      ${u.plan==='pro'?`<button class="btn-ghost" style="color:var(--purple);border-color:rgba(206,147,216,.4)" onclick="userAction('${u.id}','lifetime')">💎 Lifetime</button>`:''}
+      ${u.plan==='pro'?`<button class="btn-ghost btn-sm" onclick="userAction('${u.id}','free')">⬇ تخفيض</button>`:''}
+      <button class="btn-danger action-full" onclick="confirmDeleteUser('${u.id}','${u.name}')">🗑 حذف الحساب نهائياً</button>
+    </div>`;
+  ov.classList.remove('hidden');
+}
+
+function closeUserModal() { document.getElementById('user-overlay').classList.add('hidden'); }
+
+async function userAction(id,action) {
+  const changes = {suspend:{status:'suspended'},activate:{status:'active'},pro:{plan:'pro'},lifetime:{plan:'lifetime'},free:{plan:'free'}}[action];
+  if(!changes) return;
+  try {
+    await api.patch('admin_users',id,changes);
+    const u = S.users.find(x=>x.id===id);
+    if(u) Object.assign(u,changes);
+    closeUserModal();
+    renderTab(S.currentTab);
+    toast('تم الحفظ ✓');
+  } catch(e){ toast(e.message,false); }
+}
+
+/* ═══════════════════════════════════════════════════
+   CONFIRM
+═══════════════════════════════════════════════════ */
+let confirmFn = null;
+function openConfirm(title,desc,label,fn) {
+  document.getElementById('confirm-title').textContent = title;
+  document.getElementById('confirm-desc').textContent  = desc;
+  document.getElementById('confirm-ok-btn').textContent = label;
+  confirmFn = fn;
+  document.getElementById('confirm-overlay').classList.remove('hidden');
+}
+function closeConfirm() { document.getElementById('confirm-overlay').classList.add('hidden'); confirmFn=null; }
+document.getElementById('confirm-ok-btn').onclick = ()=>{ if(confirmFn) confirmFn(); };
+
+function confirmDeleteUser(id,name) {
+  closeUserModal();
+  openConfirm('حذف الحساب نهائياً',`حذف كل بيانات "${name}"؟ لا يمكن التراجع.`,'حذف نهائي',async()=>{
+    try{ await api.remove('admin_users',id); S.users=S.users.filter(u=>u.id!==id); closeConfirm(); renderTab(S.currentTab); updateMrr(); toast('تم الحذف'); }catch(e){toast(e.message,false);}
+  });
+}
+function confirmDeleteCode(id,code) {
+  openConfirm('حذف الكوبون',`حذف "${code}"؟`,'حذف',async()=>{
+    try{ await api.remove('admin_codes',id); S.codes=S.codes.filter(c=>c.id!==id); closeConfirm(); renderTab('codes'); toast('تم الحذف'); }catch(e){toast(e.message,false);}
+  });
+}
+function confirmDeleteJob(id,role) {
+  openConfirm('حذف الوظيفة',`حذف "${role}"؟`,'حذف',async()=>{
+    try{ await api.remove('admin_jobs',id); S.jobs=S.jobs.filter(j=>j.id!==id); closeConfirm(); renderTab('jobs'); toast('تم الحذف'); }catch(e){toast(e.message,false);}
+  });
+}
+
+/* ═══════════════════════════════════════════════════
+   TOGGLE ACTIONS
+═══════════════════════════════════════════════════ */
+async function toggleCode(id,active) {
+  try{ await api.patch('admin_codes',id,{active:!active}); const c=S.codes.find(x=>x.id===id); if(c) c.active=!active; renderTab('codes'); toast(active?'تم التعطيل':'تم التفعيل ✓'); }catch(e){toast(e.message,false);}
+}
+async function toggleJob(id,active) {
+  try{ await api.patch('admin_jobs',id,{active:!active}); const j=S.jobs.find(x=>x.id===id); if(j) j.active=!active; renderTab('jobs'); }catch(e){toast(e.message,false);}
+}
+
+/* ═══════════════════════════════════════════════════
+   FORM MODALS — NEW USER / CODE / JOB / PAYMENT
+═══════════════════════════════════════════════════ */
+function openFormModal(html) {
+  document.getElementById('form-modal-content').innerHTML = html;
+  document.getElementById('form-overlay').classList.remove('hidden');
+}
+function closeFormModal() { document.getElementById('form-overlay').classList.add('hidden'); }
+
+function openNewUser() {
+  openFormModal(`
+    <div class="modal-header"><h3 class="modal-title">مستخدم جديد</h3><button class="modal-close" onclick="closeFormModal()">×</button></div>
+    <div class="field"><label>الاسم</label><input id="nu-name" class="inp" placeholder="Ahmed Hassan"/></div>
+    <div class="field"><label>البريد</label><input id="nu-email" class="inp" placeholder="ahmed@gmail.com"/></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="field"><label>الخطة</label><select id="nu-plan" class="inp"><option value="free">Free</option><option value="pro">Pro</option><option value="lifetime">Lifetime</option></select></div>
+      <div class="field"><label>الدولة</label><input id="nu-country" class="inp" placeholder="EG"/></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-teal btn-full" style="padding:12px" onclick="saveNewUser()">إضافة</button>
+      <button class="btn-ghost btn-full" style="padding:12px" onclick="closeFormModal()">إلغاء</button>
+    </div>`);
+}
+async function saveNewUser() {
+  const b={name:V('nu-name'),email:V('nu-email'),plan:V('nu-plan'),country:V('nu-country')||'EG',total_paid:0,completions:0};
+  if(!b.email){toast('البريد مطلوب',false);return;}
+  try{const[r]=await api.create('admin_users',b);S.users.unshift(r);closeFormModal();renderTab('users');updateMrr();toast('تمت الإضافة ✓');}catch(e){toast(e.message,false);}
+}
+
+function openNewCode() {
+  openFormModal(`
+    <div class="modal-header"><h3 class="modal-title">كوبون جديد</h3><button class="modal-close" onclick="closeFormModal()">×</button></div>
+    <div class="field"><label>الكود</label><input id="nc-code" class="inp" placeholder="RAMADAN30" style="letter-spacing:2px" oninput="this.value=this.value.toUpperCase()"/></div>
+    <div style="display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:14px">
+      <div><label style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:6px">الخصم</label><input type="number" id="nc-disc" class="inp" value="20"/></div>
+      <div><label style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:6px">النوع</label><select id="nc-type" class="inp" style="width:70px"><option value="percent">%</option><option value="fixed">$</option></select></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="field"><label>أقصى استخدام</label><input type="number" id="nc-max" class="inp" value="100"/></div>
+      <div class="field"><label>تاريخ الانتهاء</label><input type="date" id="nc-exp" class="inp"/></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-teal btn-full" style="padding:12px" onclick="saveNewCode()">إنشاء</button>
+      <button class="btn-ghost btn-full" style="padding:12px" onclick="closeFormModal()">إلغاء</button>
+    </div>`);
+}
+async function saveNewCode() {
+  const b={code:V('nc-code').toUpperCase(),discount:+V('nc-disc'),type:V('nc-type'),max_uses:+V('nc-max'),expiry:V('nc-exp'),uses:0,revenue:0,active:true};
+  if(!b.code||!b.expiry){toast('الكود والتاريخ مطلوبان',false);return;}
+  try{const[r]=await api.create('admin_codes',b);S.codes.unshift(r);closeFormModal();renderTab('codes');toast('تم الإنشاء ✓');}catch(e){toast(e.message,false);}
+}
+
+function openNewJob() {
+  openFormModal(`
+    <div class="modal-header"><h3 class="modal-title">نشر وظيفة</h3><button class="modal-close" onclick="closeFormModal()">×</button></div>
+    <div class="field"><label>الشركة</label><input id="nj-co" class="inp" placeholder="TechCorp Egypt"/></div>
+    <div class="field"><label>المسمى الوظيفي</label><input id="nj-role" class="inp" placeholder="Senior UI/UX Designer"/></div>
+    <div class="field"><label>الراتب</label><input id="nj-sal" class="inp" placeholder="$2k–$4k/month"/></div>
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+      ${['Full-time','Part-time','Freelance','Contract'].map(t=>`<button type="button" class="filter-pill" id="jtype-${t.replace('-','')}" onclick="selectJobType('${t}')">${t}</button>`).join('')}
+    </div>
+    <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;margin-bottom:4px">
+      <input type="checkbox" id="nj-remote" style="width:18px;height:18px;accent-color:var(--teal)"/> عن بُعد / Remote
+    </label>
+    <div class="modal-actions">
+      <button class="btn-teal btn-full" style="padding:12px" onclick="saveNewJob()">نشر</button>
+      <button class="btn-ghost btn-full" style="padding:12px" onclick="closeFormModal()">إلغاء</button>
+    </div>`);
+  selectJobType('Full-time');
+}
+let selJobType='Full-time';
+function selectJobType(t) {
+  selJobType=t;
+  document.querySelectorAll('[id^="jtype-"]').forEach(b=>b.classList.remove('active'));
+  const el=document.getElementById('jtype-'+t.replace('-',''));
+  if(el) el.classList.add('active');
+}
+async function saveNewJob() {
+  const remote = document.getElementById('nj-remote')?.checked||false;
+  const b={company:V('nj-co'),role:V('nj-role'),salary:V('nj-sal'),type:selJobType,remote,active:true};
+  if(!b.company||!b.role){toast('الشركة والمسمى مطلوبان',false);return;}
+  try{const[r]=await api.create('admin_jobs',b);S.jobs.unshift(r);closeFormModal();renderTab('jobs');toast('تم النشر ✓');}catch(e){toast(e.message,false);}
+}
+
+function openNewPay() {
+  openFormModal(`
+    <div class="modal-header"><h3 class="modal-title">تسجيل دفعة</h3><button class="modal-close" onclick="closeFormModal()">×</button></div>
+    <div class="field"><label>اسم المستخدم</label><input id="np-name" class="inp" placeholder="Ahmed Hassan"/></div>
+    <div class="field"><label>البريد</label><input id="np-email" class="inp" placeholder="ahmed@gmail.com"/></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="field"><label>المبلغ $</label><input type="number" id="np-amt" class="inp" value="9"/></div>
+      <div class="field"><label>الخطة</label><select id="np-plan" class="inp"><option value="pro">Pro</option><option value="lifetime">Lifetime</option><option value="job">Job Post</option></select></div>
+      <div class="field"><label>طريقة الدفع</label><select id="np-method" class="inp"><option>Stripe</option><option>Paymob</option><option>Fawry</option><option>Instapay</option></select></div>
+      <div class="field"><label>الدولة</label><select id="np-flag" class="inp"><option value="🇪🇬">🇪🇬 مصر</option><option value="🇸🇦">🇸🇦 السعودية</option><option value="🇦🇪">🇦🇪 الإمارات</option><option value="🇰🇼">🇰🇼 الكويت</option><option value="🌍">🌍 أخرى</option></select></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-teal btn-full" style="padding:12px" onclick="saveNewPay()">حفظ</button>
+      <button class="btn-ghost btn-full" style="padding:12px" onclick="closeFormModal()">إلغاء</button>
+    </div>`);
+}
+async function saveNewPay() {
+  const b={user_name:V('np-name'),user_email:V('np-email'),amount:+V('np-amt'),plan:V('np-plan'),method:V('np-method'),country_flag:V('np-flag'),status:'paid'};
+  if(!b.user_name||!b.amount){toast('الاسم والمبلغ مطلوبان',false);return;}
+  try{const[r]=await api.create('admin_payments',b);S.payments.unshift(r);closeFormModal();renderTab(S.currentTab);toast('تم التسجيل ✓');}catch(e){toast(e.message,false);}
+}
+
+/* helper */
+function V(id){ const el=document.getElementById(id); return el?el.value:''; }
+
+/* close overlays on backdrop click */
+document.getElementById('user-overlay').addEventListener('click',function(e){ if(e.target===this) closeUserModal(); });
+document.getElementById('form-overlay').addEventListener('click',function(e){ if(e.target===this) closeFormModal(); });
+document.getElementById('confirm-overlay').addEventListener('click',function(e){ if(e.target===this) closeConfirm(); });
+</script>
+</body>
+</html>
